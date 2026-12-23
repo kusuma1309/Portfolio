@@ -1,0 +1,19 @@
+<section class="section journey" id="journey" aria-labelledby="journey-title">
+  <div class="container">
+    <p class="section-kicker">The path so far</p>
+    <h2 class="section-title" id="journey-title">My Journey</h2>
+    <ol class="journey__timeline">
+      @for (entry of entries; track entry.title) {
+        <li class="journey__item">
+          <span class="journey__marker" aria-hidden="true"></span>
+          <article class="journey__card">
+            <p class="journey__period">{{ entry.period }}</p>
+            <h3>{{ entry.title }}</h3>
+            <p class="journey__organization">{{ entry.organization }}</p>
+            <p class="journey__detail">{{ entry.detail }}</p>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,46 @@
+<header class="navbar">
+  <div class="navbar__inner container">
+    <a
+      class="navbar__brand"
+      href="#home"
+      aria-label="Home"
+      (click)="navigateTo('home')"
+    >
+      <span class="navbar__brand-mark" aria-hidden="true">P</span>
+      <span>Portfolio</span>
+    </a>
+
+    <button
+      class="navbar__toggle"
+      #menuToggle
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav
+      class="navbar__navigation"
+      id="primary-navigation"
+      aria-label="Main navigation"
+      [class.navbar__navigation--open]="menuOpen()"
+    >
+      @for (item of navigationItems; track item.sectionId) {
+        <a
+          class="navbar__link"
+          [class.navbar__link--active]="activeSection() === item.sectionId"
+          [attr.aria-current]="activeSection() === item.sectionId ? 'page' : null"
+          [href]="'#' + item.sectionId"
+          (click)="navigateTo(item.sectionId)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>

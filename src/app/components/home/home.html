@@ -1,0 +1,69 @@
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__visual">
+      <span class="hero__glow" aria-hidden="true"></span>
+      <div class="hero__photo-frame">
+        @if (profile.photoSrc) {
+          <img class="hero__photo" [src]="profile.photoSrc" [alt]="profile.name" />
+        } @else {
+          <div class="hero__photo-placeholder" role="img" aria-label="Profile photo placeholder">
+            <span class="hero__placeholder-mark" aria-hidden="true">{{ profile.firstName.charAt(0) }}</span>
+            <span>Add your profile photo</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero__content">
+      <p class="hero__eyebrow">{{ profile.degree }} student · Class of {{ profile.graduationYear }}</p>
+      <p class="hero__greeting" [attr.aria-label]="greetingText">
+        <span aria-hidden="true">
+          @for (letter of greetingLetters; track $index; let index = $index) {
+            <span class="hero__letter" [style.animation-delay.ms]="index * 35">{{ letter }}</span>
+          }
+        </span>
+      </p>
+      <h1 id="hero-title" [attr.aria-label]="profile.name">
+        <span aria-hidden="true">
+          @for (letter of nameLetters; track $index; let index = $index) {
+            <span class="hero__letter" [style.animation-delay.ms]="greetingLetters.length * 35 + index * 45">{{ letter }}</span>
+          }
+        </span>
+      </h1>
+      <h2 class="hero__title" [attr.aria-label]="profile.title">
+        <span aria-hidden="true">
+          @for (letter of titleLetters; track $index; let index = $index) {
+            <span class="hero__letter" [style.animation-delay.ms]="greetingLetters.length * 35 + nameLetters.length * 45 + index * 24">{{ letter }}</span>
+          }
+        </span>
+      </h2>
+
+      <div class="hero__actions">
+        <a class="button" href="#projects">Explore My Work <span aria-hidden="true">↗</span></a>
+        <a class="button hero__resume" [href]="profile.resumeHref" download>Download Resume</a>
+      </div>
+
+      <nav class="hero__socials" aria-label="Social links">
+        @for (link of profile.socialLinks; track link.label) {
+          <a
+            [href]="link.href"
+            [attr.aria-label]="link.label"
+            [attr.target]="link.label === 'Email' ? null : '_blank'"
+            [attr.rel]="link.label === 'Email' ? null : 'noopener noreferrer'"
+          >
+            {{ link.label }}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              @if (link.label === 'GitHub') {
+                <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-1.9c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.77 2.66 3.16 1.89.1-.72.39-1.2.7-1.48-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.6 5.23-5.09 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
+              } @else if (link.label === 'LinkedIn') {
+                <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.9H4.98V9.4h2.95v9.5ZM6.46 8.1a1.71 1.71 0 1 1 0-3.42 1.71 1.71 0 0 1 0 3.42ZM19 18.9h-2.95v-4.62c0-1.1-.02-2.51-1.53-2.51-1.53 0-1.77 1.2-1.77 2.43v4.7H9.8V9.4h2.83v1.3h.04c.39-.74 1.36-1.53 2.8-1.53 2.99 0 3.54 1.97 3.54 4.53v5.2Z" />
+              } @else {
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 3.3-8 5.4-8-5.4V6l8 5.3L20 6v1.3ZM4 18V9.7l7.44 5.02a1 1 0 0 0 1.12 0L20 9.7V18H4Z" />
+              }
+            </svg>
+          </a>
+        }
+      </nav>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<section class="section skills" id="expertise" aria-labelledby="skills-title">
+  <div class="container">
+    <p class="section-kicker">What I work with</p>
+    <h2 class="section-title" id="skills-title">Skills &amp; Expertise</h2>
+    <div class="skills__grid">
+      @for (group of groups; track group.title) {
+        <article class="skills__card">
+          <h3>{{ group.title }}</h3>
+          <ul class="skills__list" [attr.aria-label]="group.title">
+            @for (skill of group.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

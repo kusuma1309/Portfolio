@@ -1,0 +1,10 @@
+:host {
+  position: relative;
+  display: block;
+  min-height: 100vh;
+}
+
+.app__content {
+  position: relative;
+  z-index: 1;
+}
